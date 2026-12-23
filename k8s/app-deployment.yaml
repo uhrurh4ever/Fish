@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: well-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: well-app
+  template:
+    metadata:
+      labels:
+        app: well-app
+    spec:
+      containers:
+        - name: well-app
+          image: uhrurh4ever/well-app:1.0.0
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8080
+          env:
+            - name: JAVA_TOOL_OPTIONS
+              value: "-Xmx256m"
+            - name: SPRING_DATASOURCE_URL
+              value: "jdbc:mysql://mysqldb:3306/Uni"
+            - name: SPRING_DATASOURCE_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: well-secrets
+                  key: MYSQL_USER
+            - name: SPRING_DATASOURCE_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: well-secrets
+                  key: MYSQL_PASSWORD
+
