@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns="http://www.w3.org/1999/html"
+      xmlns:sec="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="ISO-8859-1">
+    <title>Registration</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+    <style>
+        body{
+           background-color:  rgb(31,31,31);
+           color: white;
+        }
+    </style>
+</head>
+<body>
+
+<!-- create navigation bar ( header) -->
+<nav class="navbar navbar-inverse navbar-fixed-top">
+    <div class="container">
+        <div class="navbar-header">
+            <button type="button" class="navbar-toggle collapsed"
+                    data-toggle="collapse" data-target="#navbar"
+                    aria-expanded="false" aria-controls="navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span> <span
+                    class="icon-bar"></span> <span class="icon-bar"></span>
+            </button>
+            <a class="navbar-brand">
+                Check-this-out</a>
+        </div>
+    </div>
+</nav>
+
+<br><br><br><br><br><br><br>
+<!-- Create HTML registration form -->
+<div class="container">
+    <div class="row">
+        <div class="col-md-6 col-md-offset-3">
+
+            <!-- success message -->
+            <div th:if="${param.success}">
+                <div class="alert alert-info">You've successfully registered
+                    to our awesome app!</div>
+            </div>
+
+            <div th:if="${param.email_invalid}">
+                <div class="alert alert-danger">
+                    Email is Already Registered!</div>
+            </div>
+
+            <h1>Registration</h1>
+
+            <form th:action="@{/registration}" method="post"
+                  th:object="${user}">
+                <div class="form-group">
+                    <label class="control-label" for="firstName">
+                        First Name </label>
+                    <input id="firstName" class="form-control"
+                           th:field="*{firstName}" required
+                           autofocus="autofocus" />
+                </div>
+
+                <div class="form-group">
+                    <label class="control-label" for="lastName">
+                        Last Name </label> <input id="lastName"
+                                                  class="form-control" th:field="*{lastName}"
+                                                  required autofocus="autofocus" />
+                </div>
+
+                <div class="form-group">
+    <label class="control-label" for="email"> Email </label> 
+    <input id="email" class="form-control"
+           th:field="*{email}" 
+           type="email"
+           required 
+           autofocus="autofocus"
+           pattern="^(?!.*[.-]{2})[a-zA-Z0-9][a-zA-Z0-9._%+-]{0,63}@(gmail|yahoo|outlook|hotmail|icloud|protonmail|yandex|mail|aol|zoho|gmai|gmil|yaho|outloo|hotmai|iclou|yandx)\.(com|org|net|edu|gov|io|co|info|biz|ru|de|fr|uk|jp|cn|br|ca|au|in|us|cm|om|con|comm)$"
+           title="Please enter a valid email address. Check for typos in the domain name."
+           onchange="validateEmailDomain(this)"
+           oninvalid="this.setCustomValidity('Please check the email domain for typos (e.g., gmail.com not gmil.com)')"
+           oninput="this.setCustomValidity('')" />
+</div>
+
+<script>
+function validateEmailDomain(input) {
+    const commonDomains = {
+        'gmil.com': 'gmail.com',
+        'gmai.com': 'gmail.com',
+        'yaho.com': 'yahoo.com',
+        'outloo.com': 'outlook.com',
+        'hotmai.com': 'hotmail.com',
+        'iclou.com': 'icloud.com',
+        'yandx.com': 'yandex.com',
+        'gmail.cm': 'gmail.com',
+        'gmail.om': 'gmail.com',
+        'gmail.con': 'gmail.com',
+        'gmail.comm': 'gmail.com'
+    };
+    
+    const email = input.value.toLowerCase();
+    const domain = email.split('@')[1];
+    
+    if (commonDomains[domain]) {
+        input.setCustomValidity('Did you mean ' + email.split('@')[0] + '@' + commonDomains[domain] + '?');
+    } else {
+        input.setCustomValidity('');
+    }
+}
+</script>
+
+                <div class="form-group">
+                    <label class="control-label" for="password">
+                        Password </label> <input id="password"
+                                                 class="form-control" type="password"
+                                                 th:field="*{password}" required
+                                                 autofocus="autofocus" />
+                </div>
+
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary">
+                        Register</button>
+                    <span>Already registered? <a href="/"
+                                                 th:href="@{/login}">Login
+                                here</a></span>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>
