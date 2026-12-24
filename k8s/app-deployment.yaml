@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: well-app
-          image: uhrurh4ever/well-app:1.0.0
+          image: dockerhub.timeweb.cloud/uhrurh4ever/well-app:1.0.0
           imagePullPolicy: Always
           ports:
             - containerPort: 8080
